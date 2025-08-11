@@ -1,0 +1,6 @@
+pandas
+openpyxl
+dataframe_image
+requests
+matplotlib
+seaborn

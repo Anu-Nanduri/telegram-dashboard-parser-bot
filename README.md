@@ -17,6 +17,15 @@ A Python-based Telegram bot that flexibly parses multiple tabular dashboard text
 
 ---
 
+## Usage
+
+1. Run `parse2.py` after installing dependencies and setting your Telegram bot token.  
+2. Chat with your bot on Telegram and send dashboard data as plain text.  
+3. The bot parses the text and replies with a styled dashboard JPEG image.  
+4. Quickly convert text dashboards into visual reports and share via Telegram.
+
+---
+
 ## Technologies & Libraries
 
 - Python 3.x  

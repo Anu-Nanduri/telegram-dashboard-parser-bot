@@ -13,11 +13,10 @@ logging.basicConfig(
     level=logging.INFO
 )
 
-BOT_TOKEN = "8443121141:AAGZA8GhYmD9mBO9RAm0OE2KnVUS8X6t2Z4"  # Replace with your actual Telegram bot token
+BOT_TOKEN = "8443121141:AAGZA8GhYmD9mBO9RAm0OE2KnVUS8X6t2Z4"  
 
 
 def parse_new_format_message(text):
-    # Extract date and time for caption (e.g., Date :10-AUG-25 TIME: 12:50)
     date_match = re.search(r'Date\s*:\s*([\d]{1,2}-[A-Z]{3}-[\d]{2,4})', text, re.I)
     time_match = re.search(r'TIME\s*:\s*([\d]{1,2}:[\d]{2})', text, re.I)
     date_str = date_match.group(1) if date_match else None
@@ -48,7 +47,6 @@ def parse_new_format_message(text):
 
 
 def parse_second_format_message(text):
-    # Extract date/time loosely (support formats like "10 AUG", "10-AUG-25", etc.)
     date_match = re.search(r'(\d{1,2}[- ]?[A-Z]{3}[- ]?\d{0,4})', text, re.I)
     time_match = re.search(r'(\d{1,2}:\d{2}(:\d{2})?)', text)
     date_str = date_match.group(1).replace(' ', '-') if date_match else None
@@ -81,7 +79,6 @@ def parse_second_format_message(text):
 
 
 def parse_universal_flexible(text):
-    # Extract date/time for caption
     date_match = re.search(r'(\d{1,2}[- ]?[A-Z]{3}[- ]?\d{2,4})', text, re.I)
     time_match = re.search(r'(\d{1,2}:\d{2}(:\d{2})?)', text)
     date_str = date_match.group(1).replace(' ', '-') if date_match else ''
@@ -200,7 +197,6 @@ async def process_text(update: Update, context: ContextTypes.DEFAULT_TYPE):
         return
 
     try:
-        # Run export in background thread due to Playwright sync calls within async handlers
         img_bytes = await asyncio.to_thread(create_styled_image, df, caption)
 
         await context.bot.send_photo(
@@ -226,4 +222,5 @@ def main():
 
 
 if __name__ == "__main__":
+
     main()
